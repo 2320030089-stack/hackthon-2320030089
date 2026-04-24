@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Attendance App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #f5f7fa, #c3cfe2);
+            text-align: center;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            margin: 80px auto;
+            width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background: orange;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkorange;
+        }
+
+        .message {
+            color: green;
+            margin-top: 10px;
+        }
+
+        .activity {
+            margin-top: 20px;
+            background: #f0f8ff;
+            padding: 10px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Welcome {{ name }}</h1>
+
+    <p><b>Current Slot:</b> {{ time_slot }} - {{ subject }}</p>
+
+    <form method="POST">
+        <button type="submit">Mark Attendance</button>
+    </form>
+
+    <p class="message">{{ message }}</p>
+
+    {% if activity %}
+        <div class="activity">
+            <h3>Suggested Activity:</h3>
+            <p>{{ activity }}</p>
+        </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
